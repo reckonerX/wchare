@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import archive from '../data/archive.json';
+
+const count = archive.length;
+const since = archive[archive.length - 1].date.slice(0, 4);
+
+const roles = [
+  {
+    sector: 'Legal tech',
+    dates: '2026 to now',
+    org: 'Jove Legal',
+    title: 'Marketing Manager',
+    body:
+      "Jove's only full-time marketer. I own campaigns, product marketing, events, the website, SEO, digital ads, content strategy and social. Jove is an intake and case management platform for law firms, owned by James Scott Farrin.",
+  },
+  {
+    sector: 'Clinical research education',
+    dates: '2021 to 2026',
+    org: 'Parexel Academy',
+    title: 'Senior Marketing Specialist',
+    body:
+      "Recruitment marketing for the educational arm. I recruited learners into the Academy's programs and led the effort on its fastest growing one.",
+  },
+  {
+    sector: 'Freelance',
+    dates: '2024 to 2026, and 2011 to 2014',
+    org: 'Parklife',
+    title: 'Paid Media Consultant, and earlier Social Media Consultant',
+    body:
+      'Two stints, a decade apart, both alongside a full-time job. The recent one was paid advertising: digital strategy, execution and audience segmentation across a range of clients. The first one was social and content for dozens of Triangle-area businesses, where the accounts I ran averaged better than 300% growth in social reach.',
+  },
+  {
+    sector: 'Destination marketing',
+    dates: '2017 to 2021',
+    org: 'Discover Durham',
+    title: 'Senior Manager, Marketing Campaigns, then Director of Digital Marketing',
+    body:
+      'I led the 2018 rebrand from Durham Convention & Visitors Bureau, from positioning through launch. The line we landed on is still the tagline: “Ever-changing. Never changing.” When the city reopened in 2020, our Back on the Bull campaign signed up over 280 local businesses.',
+  },
+];
+
+const earlier = [
+  {
+    sector: 'Agency',
+    dates: '2016 to 2017',
+    org: 'Hive Digital',
+    title: 'Paid Search Analyst',
+    body:
+      'Built and managed paid search for client accounts: keyword strategy, bidding, ad copy testing, and the reporting that justified all of it.',
+  },
+  {
+    sector: 'Agency',
+    dates: '2016',
+    org: 'TheeDesign',
+    title: 'Digital Marketing Specialist',
+    body:
+      'Ran organic and paid search programs for clients, plus the content and email that fed them.',
+  },
+  {
+    sector: 'Home services',
+    dates: '2015 to 2016',
+    org: 'Emergency Reconstruction',
+    title: 'Web Marketing Coordinator',
+    body:
+      'Owned the company sites, the social calendar, SEO reporting and the AdWords account, and did the quarterly look at what competitors were up to.',
+  },
+  {
+    sector: 'Home services',
+    dates: '2013 to 2015',
+    org: 'Wellness Security',
+    title: 'Marketing Assistant',
+    body:
+      'Marketing through a fast growth stretch, advising the president on where to put effort as new sales channels opened. Annual sales grew better than 200% over that run.',
+  },
+  {
+    sector: 'Film marketing',
+    dates: '2007 to 2013',
+    org: 'Allied Integrated Marketing',
+    title: 'Screening Monitor, then Marketing & Public Relations Intern',
+    body:
+      'Regional marketing and PR for studio releases. I ran advance press and public screenings, gathered what the room actually thought, and turned it into analysis for the studios. Also organized public appearances, including Jesse Eisenberg and Aaron Sorkin.',
+  },
+];
+---
+
+<Base
+  title="Résumé | Will Hare"
+  description="Will Hare's marketing career: Jove Legal, Parexel Academy, Parklife, Discover Durham, and earlier agency and home services work. Based in Durham, North Carolina."
+  current="resume"
+>
+  <div class="wrap">
+    <section class="section">
+      <h2>Résumé</h2>
+      <p class="lede">
+        Marketing since 2007: agency and home services work, then tourism at Discover Durham,
+        clinical research education at Parexel Academy, and now legal tech at Jove Legal. Brand
+        launches, integrated campaigns, SEO, paid media, audience segmentation. Based in Durham,
+        North Carolina.
+      </p>
+
+      <h3 class="subhead" style="margin-top: 2.5rem;">Experience</h3>
+      {
+        roles.map((role) => (
+          <div class="row">
+            <div class="row__aside">
+              <p class="row__sector">{role.sector}</p>
+              <p class="row__dates">{role.dates}</p>
+            </div>
+            <div class="row__main">
+              <h4 class="row__org">{role.org}</h4>
+              <p class="row__title">{role.title}</p>
+              <p class="row__body">{role.body}</p>
+            </div>
+          </div>
+        ))
+      }
+
+      <h3 class="subhead section-break">Earlier</h3>
+      {
+        earlier.map((role) => (
+          <div class="row row--compact">
+            <div class="row__aside">
+              <p class="row__sector">{role.sector}</p>
+              <p class="row__dates">{role.dates}</p>
+            </div>
+            <div class="row__main">
+              <h4 class="row__org row__org--compact">{role.org}</h4>
+              <p class="row__title">{role.title}</p>
+              <p class="row__body">{role.body}</p>
+            </div>
+          </div>
+        ))
+      }
+      <p class="after-rows note">
+        Before that, internships in video and social at Trig Innovation, ISA and the Carolina
+        Mudcats, between 2009 and 2012.
+      </p>
+
+      <h3 class="subhead section-break">Board service</h3>
+      <div class="row">
+        <div class="row__aside">
+          <p class="row__sector">Nonprofit board</p>
+          <p class="row__dates">2023 to 2025</p>
+        </div>
+        <div class="row__main">
+          <h4 class="row__org">Harmony: NC LGBT+ Allied Chamber of Commerce</h4>
+          <p class="row__title">Marketing Chair</p>
+          <p class="row__body">
+            Two years on the board, running marketing for a chamber that exists to connect LGBT+ and
+            allied businesses across North Carolina.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="subhead section-break">Writing</h3>
+      <div class="row">
+        <div class="row__aside">
+          <p class="row__sector">Board game criticism</p>
+          <p class="row__dates">{since} to now</p>
+        </div>
+        <div class="row__main">
+          <h4 class="row__org">Meeple Mountain</h4>
+          <p class="row__title">Contributing Author</p>
+          <p class="row__body">
+            {count} reviews and articles, writing to a deadline about games, onboarding, hype and
+            community. <a href="/writing/">The full archive is here.</a>
+          </p>
+        </div>
+      </div>
+
+      <h3 class="subhead section-break">Education</h3>
+      <div class="row">
+        <div class="row__aside">
+          <p class="row__sector">Film</p>
+          <p class="row__dates">2008 to 2012</p>
+        </div>
+        <div class="row__main">
+          <h4 class="row__org">North Carolina State University</h4>
+          <p class="row__body">
+            Studied film, with a theory focus. At twenty I wanted to direct, and marketing turned out
+            to be the midpoint between the creative work and the practical kind.
+          </p>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <p style="margin: 0;">Will Hare. Durham, North Carolina.</p>
+        <div class="foot__links">
+          <a href="mailto:will@wchare.com">will@wchare.com</a>
+          <a href="https://www.linkedin.com/in/wchare/">LinkedIn</a>
+          <a href="https://www.meeplemountain.com/authors/will-hare/">Meeple Mountain</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</Base>

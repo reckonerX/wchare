@@ -1,0 +1,99 @@
+---
+/*
+  Highlights: a short, hand-picked list that sits above a longer archive.
+  Deliberately not tied to the Meeple Mountain archive. An entry is either
+
+    { "ref": "<id from archive.json>", "note": "..." }
+
+  which inherits title, date, kind and link from the archive, or a standalone
+  item with its own fields:
+
+    {
+      "title": "Rebranding a city's visitor bureau",
+      "date": "2027-02-01",
+      "href": "/writing/discover-durham-rebrand/",
+      "source": "wchare.com",
+      "kind": "Case study",
+      "note": "..."
+    }
+
+  So a case study, a marketing post, a conference deck or a talk drops in
+  without touching this component. Drop it on any page.
+*/
+
+import archive from '../data/archive.json';
+import highlights from '../data/highlights.json';
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const { title = 'Highlights', intro } = Astro.props;
+
+const MM = 'https://www.meeplemountain.com';
+
+const kindLabel: Record<string, string> = {
+  review: 'Review',
+  article: 'Article',
+  'top-six': 'Top Six',
+};
+
+const byId = new Map(archive.map((e) => [e.id, e]));
+
+const items = highlights
+  .map((h: any) => {
+    if (h.ref) {
+      const src = byId.get(h.ref);
+      if (!src) return null;
+      return {
+        title: src.title,
+        date: src.date,
+        href: `${MM}${src.path}`,
+        source: 'Meeple Mountain',
+        kind: kindLabel[src.kind] ?? src.kind,
+        note: h.note,
+      };
+    }
+    return {
+      title: h.title,
+      date: h.date,
+      href: h.href,
+      source: h.source,
+      kind: h.kind,
+      note: h.note,
+    };
+  })
+  .filter(Boolean) as Array<{
+  title: string;
+  date: string;
+  href: string;
+  source?: string;
+  kind?: string;
+  note?: string;
+}>;
+
+const year = (iso: string) => iso.slice(0, 4);
+---
+
+{
+  items.length > 0 && (
+    <section class="highlights">
+      <h3 class="highlights__title">{title}</h3>
+      {intro && <p class="highlights__intro">{intro}</p>}
+      <ul class="highlights__list">
+        {items.map((item) => (
+          <li class="highlight">
+            <p class="highlight__meta">
+              {[item.kind, item.source, year(item.date)].filter(Boolean).join(', ')}
+            </p>
+            <h4 class="highlight__title">
+              <a href={item.href}>{item.title}</a>
+            </h4>
+            {item.note && <p class="highlight__note">{item.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

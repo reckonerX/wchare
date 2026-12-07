@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wchare.com/sitemap-index.xml

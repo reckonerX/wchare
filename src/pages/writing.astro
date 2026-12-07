@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Highlights from '../components/Highlights.astro';
+import archive from '../data/archive.json';
+
+const MM = 'https://www.meeplemountain.com';
+
+const kindLabel: Record<string, string> = {
+  review: 'Review',
+  article: 'Article',
+  'top-six': 'Top Six',
+};
+
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const years = [...new Set(archive.map((e) => e.date.slice(0, 4)))].sort().reverse();
+const byYear = years.map((year) => ({
+  year,
+  entries: archive.filter((e) => e.date.startsWith(year)),
+}));
+
+const total = archive.length;
+const solo = archive.filter((e) => e.authors === 1).length;
+const shared = total - solo;
+const first = archive[archive.length - 1].date.slice(0, 4);
+---
+
+<Base
+  title="Writing | Will Hare"
+  description={`${total} board game reviews and articles published with Meeple Mountain since ${first}, with links to the originals.`}
+  current="writing"
+>
+  <div class="wrap">
+    <section class="section">
+      <h2>Writing</h2>
+      <p class="lede">
+        {total} pieces published with Meeple Mountain since {first}. {solo} carry my byline alone
+        and {shared} were written with other contributors, which is marked on each one. Every title
+        links to the original on Meeple Mountain, where the work lives.
+      </p>
+      <p class="note">
+        Reviewing to a deadline for seven years is the longest running writing practice I have. If
+        you want a sample of how I write when nobody is editing me toward a brand voice, start
+        anywhere in here.
+      </p>
+
+      <Highlights intro="Four I would hand someone first." />
+
+      <h3 class="subhead section-break">Everything</h3>
+
+      {
+        byYear.map(({ year, entries }) => (
+          <div class="year">
+            <h3 class="year__label">{year}</h3>
+            <ul class="entries">
+              {entries.map((e) => (
+                <li class="entry">
+                  <span class="entry__date">
+                    <time datetime={e.date}>{fmt(e.date)}</time>
+                  </span>
+                  <span class="entry__title">
+                    <a href={`${MM}${e.path}`}>{e.title}</a>
+                  </span>
+                  <span class="entry__meta">
+                    {kindLabel[e.kind] ?? e.kind}
+                    {e.authors > 1 ? ` · with ${e.authors - 1} others` : ''}
+                  </span>
+                  {'note' in e && e.note ? <p class="entry__note">{e.note}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <footer class="foot">
+        <p style="margin: 0;">Will Hare. Durham, North Carolina.</p>
+        <div class="foot__links">
+          <a href="mailto:will@wchare.com">will@wchare.com</a>
+          <a href="https://www.linkedin.com/in/wchare/">LinkedIn</a>
+          <a href={`${MM}/authors/will-hare/`}>Meeple Mountain</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import archive from '../data/archive.json';
+
+const count = archive.length;
+const since = archive[archive.length - 1].date.slice(0, 4);
+
+const roles = [
+  {
+    sector: 'Legal tech',
+    dates: '2026 to now',
+    org: 'Jove Legal',
+    title: 'Marketing Manager',
+    body:
+      "Building and scaling marketing operations as Jove's only full-time marketer: campaigns, product marketing, events, website, SEO, digital ads, content strategy and social. Jove is an intake and case management platform for law firms, owned by James Scott Farrin.",
+  },
+  {
+    sector: 'Clinical research education',
+    dates: '2021 to 2026',
+    org: 'Parexel Academy',
+    title: 'Senior Marketing Specialist',
+    body:
+      "Recruited learners into the Academy's programs and led the effort on its fastest growing one.",
+  },
+  {
+    sector: 'Destination marketing',
+    dates: '2017 to 2021',
+    org: 'Discover Durham',
+    title: 'Senior Manager, Marketing Campaigns, then Director of Digital Marketing',
+    body:
+      'The work I bring up first. I led the 2018 rebrand from Durham Convention & Visitors Bureau, positioning through launch. The line we landed on is still the tagline eight years later: “Ever-changing. Never changing.”',
+  },
+];
+---
+
+<Base
+  title="Will Hare, marketing"
+  description="Will Hare is a marketer in Durham, North Carolina, currently Marketing Manager at Jove Legal. Brand launches, integrated campaigns, SEO, paid media, audience segmentation."
+  current="experience"
+>
+  <div slot="band" class="wrap hero">
+    <h1>I do marketing for things that are hard to explain.</h1>
+    <p class="hero__lede">
+      I'm Will Hare, a marketer in Durham, North Carolina. Right now I'm Marketing Manager at Jove
+      Legal, in legal tech. Before that it was clinical research education at Parexel, and before
+      that, Discover Durham.
+    </p>
+    <p class="hero__disciplines">
+      Brand launches, integrated campaigns, SEO, paid media, audience segmentation.
+    </p>
+    <div class="actions">
+      <a class="btn btn--solid" href="/resume/">Résumé</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="section" id="experience">
+      <h2>Selected experience</h2>
+      {
+        roles.map((role) => (
+          <div class="row">
+            <div class="row__aside">
+              <p class="row__sector">{role.sector}</p>
+              <p class="row__dates">{role.dates}</p>
+            </div>
+            <div class="row__main">
+              <h3 class="row__org">{role.org}</h3>
+              <p class="row__title">{role.title}</p>
+              <p class="row__body">{role.body}</p>
+            </div>
+          </div>
+        ))
+      }
+      <p class="after-rows">
+        <a href="/resume/">Full résumé, including earlier agency and home services roles</a>
+      </p>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="row">
+        <div class="row__aside">
+          <h2 class="subhead">Writing</h2>
+        </div>
+        <div class="row__main">
+          <p class="row__body" style="margin-top: 0; max-width: 56ch;">
+            I have published {count} board game reviews and articles with Meeple Mountain since {
+              since
+            }. It is the longest running writing practice I have, and the clearest sample of how I
+            write when nobody is editing me toward a brand voice.
+          </p>
+          <p style="margin: 0.875rem 0 0;"><a href="/writing/">Read the archive</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot" id="contact">
+      <p style="margin: 0;">Will Hare. Durham, North Carolina.</p>
+      <div class="foot__links">
+        <a href="mailto:will@wchare.com">will@wchare.com</a>
+        <a href="https://www.linkedin.com/in/wchare/">LinkedIn</a>
+        <a href="https://www.meeplemountain.com/authors/will-hare/">Meeple Mountain</a>
+      </div>
+    </footer>
+  </div>
+</Base>

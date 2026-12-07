@@ -1,0 +1,45 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Redirects from the old WordPress site. Only four paths are worth
+# catching: the rest of the old URLs 404 on purpose.
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/writing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about-me/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/digital-marketing/*"
+  to = "/writing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feed/*"
+  to = "/rss.xml"
+  status = 301
+  force = true
+
+# Security headers. Nothing here loads third-party script, so the
+# policy can be tight. Fonts come from Google, which is the one
+# external origin.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
