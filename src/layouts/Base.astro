@@ -9,6 +9,38 @@ interface Props {
 
 const { title, description, current } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Entity markup. The job here is to tell Google that the Will Hare on
+// this site, the one on LinkedIn, and the one with 57 bylines on Meeple
+// Mountain are one person. Every claim below must be defensible from the
+// resume; do not add anything here that is not already stated on the site.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://wchare.com/#will',
+  name: 'Will Hare',
+  url: 'https://wchare.com',
+  jobTitle: 'Marketing Manager',
+  email: 'mailto:will@wchare.com',
+  worksFor: { '@type': 'Organization', name: 'Jove Legal' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'North Carolina State University' },
+  homeLocation: {
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: 'Durham', addressRegion: 'NC', addressCountry: 'US' },
+  },
+  knowsAbout: [
+    'Brand launches',
+    'Integrated campaigns',
+    'Search engine optimization',
+    'Paid media',
+    'Audience segmentation',
+    'Board game criticism',
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/wchare/',
+    'https://www.meeplemountain.com/authors/will-hare/',
+  ],
+};
 ---
 
 <!doctype html>
@@ -38,6 +70,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#10403B" />
     <link rel="alternate" type="application/rss+xml" title="Will Hare" href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

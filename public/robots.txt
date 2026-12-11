@@ -1,4 +1,45 @@
+# AI crawlers are allowed here ON PURPOSE.
+#
+# This site exists so that someone checking out Will Hare finds an
+# accurate account of his work. Increasingly that person asks an
+# assistant instead of running a search. Blocking these crawlers would
+# not protect anything; it would just mean the assistant answers from
+# LinkedIn fragments and guesswork instead of from the resume.
+#
+# Nothing here is private. Everything is already public on LinkedIn or
+# Meeple Mountain. There is no original long-form writing to protect
+# yet, and if that changes this decision should be revisited rather
+# than inherited.
+#
+# The wildcard below already permits all of them. The named entries are
+# a record of the decision, not an extra permission. Do not replace
+# this file with a stock blocklist.
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://wchare.com/sitemap-index.xml
