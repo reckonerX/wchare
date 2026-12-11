@@ -71,6 +71,15 @@ const person = {
     <meta name="theme-color" content="#10403B" />
     <link rel="alternate" type="application/rss+xml" title="Will Hare" href="/rss.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {
+      import.meta.env.PROD && (
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="056bd022-5469-4c74-b670-4b6dcf7e577e"
+        />
+      )
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
