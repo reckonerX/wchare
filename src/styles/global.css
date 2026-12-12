@@ -497,3 +497,133 @@ main {
     flex-basis: 100%;
   }
 }
+
+/* Writing index: pieces written for this site, listed above the
+   Meeple Mountain archive. */
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin: 0 0 1rem;
+}
+
+.post-card__date {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--label);
+  margin: 0 0 0.4rem;
+}
+
+.post-card__title {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.post-card__title a {
+  text-decoration: none;
+}
+
+.post-card__title a:hover {
+  text-decoration: underline;
+}
+
+.post-card__desc {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--body);
+  line-height: 1.6;
+}
+
+/* A single piece. */
+
+.post__head {
+  margin-bottom: 2.5rem;
+}
+
+.post__kicker {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.post__kicker a {
+  color: var(--label);
+  text-decoration: none;
+}
+
+.post__kicker a:hover {
+  color: var(--ochre-link);
+  text-decoration: underline;
+}
+
+.post__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  max-width: 20ch;
+}
+
+.post__date {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.post__body {
+  max-width: 66ch;
+}
+
+.post__body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--body);
+  margin: 0 0 1.5rem;
+}
+
+.post__body p:first-child {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.post__body em {
+  font-style: italic;
+}
+
+.post__body a {
+  color: var(--ochre-link);
+}
+
+.post__body a:hover {
+  color: var(--ochre-link-hover);
+}
+
+.post__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 2.5rem 0 0;
+}
+
+/* The paragraph straight after an image is its credit line. Both images
+   in the Durham piece carry required credits, so this is load-bearing
+   rather than decorative: keep it legible, just quiet. */
+
+.post__body p:has(img) {
+  margin-bottom: 0;
+}
+
+.post__body p:has(img) + p {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0.625rem 0 2.5rem;
+}

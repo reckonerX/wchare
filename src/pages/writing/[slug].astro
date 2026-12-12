@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\/index$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+// The post's own lead image becomes its social card, so a shared link
+// shows the piece rather than the site's default card.
+const social = post.data.image
+  ? await getImage({ src: post.data.image, width: 1200, format: 'jpeg' })
+  : null;
+
+const fullDate = new Date(`${post.data.date.toISOString().slice(0, 10)}T12:00:00Z`).toLocaleDateString(
+  'en-US',
+  { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' },
+);
+---
+
+<Base
+  title={`${post.data.title} | Will Hare`}
+  description={post.data.description}
+  current="writing"
+  ogImage={social?.src}
+  ogImageAlt={post.data.imageAlt}
+>
+  <div class="wrap">
+    <article class="section post">
+      <header class="post__head">
+        <p class="post__kicker">
+          <a href="/writing/">Writing</a>
+        </p>
+        <h1 class="post__title">{post.data.title}</h1>
+        <p class="post__date">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{fullDate}</time>
+        </p>
+      </header>
+
+      <div class="post__body">
+        <Content />
+      </div>
+
+      <footer class="foot">
+        <p style="margin: 0;">Will Hare. Durham, North Carolina.</p>
+        <div class="foot__links">
+          <a href="mailto:will@wchare.com">will@wchare.com</a>
+          <a href="https://www.linkedin.com/in/wchare/">LinkedIn</a>
+          <a href="https://www.meeplemountain.com/authors/will-hare/">Meeple Mountain</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</Base>

@@ -32,9 +32,9 @@
   status = 301
   force = true
 
-# Security headers. Nothing here loads third-party script, so the
-# policy can be tight. Fonts come from Google, which is the one
-# external origin.
+# Security headers. External origins are Google Fonts and the Umami
+# analytics script on cloud.umami.is. No CSP is set; if one is ever
+# added, both of those have to be allowed.
 
 [[headers]]
   for = "/*"
